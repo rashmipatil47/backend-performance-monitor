@@ -1,0 +1,29 @@
+groups:
+  - name: backend_alerts
+    rules:
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[1m])) > 0.3
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 latency detected"
+          description: "P95 latency is above 300ms on {{ $labels.handler }}"
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[1m]) > 0.1
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is above 10% on {{ $labels.handler }}"
+
+      - alert: LowOrderRate
+        expr: rate(business_orders_placed_total[5m]) * 60 < 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low order rate"
+          description: "Orders per minute dropped below 1"

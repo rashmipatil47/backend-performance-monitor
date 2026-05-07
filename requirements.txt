@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+prometheus-fastapi-instrumentator
+prometheus-client
+asyncpg
+sqlalchemy
+databases
+psycopg2-binary
+httpx

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+postgres_data/
+grafana_data/
+prometheus_data/
+*.egg-info/
+.DS_Store
